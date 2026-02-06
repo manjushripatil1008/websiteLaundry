@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Service</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <h2 class="logo">✨ FreshWash</h2>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+                <div class="user-name">Welcome, User</div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <h1>Premium Laundry Service</h1>
+                    <p>Professional cleaning with quick turnaround and affordable prices. Experience the best laundry care for your precious garments.</p>
+                    <button class="btn" onclick="scrollToServices()">Book a Service Today</button>
+                </div>
+                <div class="hero-right">
+                    <img src="https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?w=300&h=250&fit=crop" alt="Laundry Service" class="hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="service-overview">
+        <div class="achievements">
+            <div class="achievement">
+                <h3>15+</h3>
+                <p>Laundry Services</p>
+            </div>
+            <div class="achievement">
+                <h3>240+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="achievement">
+                <h3>2+</h3>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-services" id="services">
+        <h2 class="main-heading">Our Services</h2>
+        <div class="booking-container">
+            <div class="left-div">
+                <h2>Our Services</h2>
+                <p class="subtitle">Click On The Add To Cart Button To Add The Services To Your Cart</p>
+                
+                <div class="service-item">
+                    <span>🧥 Dry Cleaning</span>
+                    <span class="price">₹200</span>
+                    <button type="button" data-service="Dry Cleaning" onclick="toggleItem(this, 'Dry Cleaning', 200)">Add</button>
+                </div>
+                
+                <div class="service-item">
+                    <span>🧺 Wash & Fold</span>
+                    <span class="price">₹100</span>
+                    <button type="button" data-service="Wash & Fold" onclick="toggleItem(this, 'Wash & Fold', 100)">Add</button>
+                </div>
+                
+                <div class="service-item">
+                    <span>👔 Ironing</span>
+                    <span class="price">₹30</span>
+                    <button type="button" data-service="Ironing" onclick="toggleItem(this, 'Ironing', 30)">Add</button>
+                </div>
+                
+                <div class="service-item">
+                    <span>🧼 Stain Removal</span>
+                    <span class="price">₹500</span>
+                    <button type="button" data-service="Stain Removal" onclick="toggleItem(this, 'Stain Removal', 500)">Add</button>
+                </div>
+                
+                <div class="service-item">
+                    <span>🧥 Leather & Suede Cleaning</span>
+                    <span class="price">₹999</span>
+                    <button type="button" data-service="Leather & Suede Cleaning" onclick="toggleItem(this, 'Leather & Suede Cleaning', 999)">Add</button>
+                </div>
+                
+                <div class="service-item">
+                    <span>👰 Wedding Dress Cleaning</span>
+                    <span class="price">₹2800</span>
+                    <button type="button" data-service="Wedding Dress Cleaning" onclick="toggleItem(this, 'Wedding Dress Cleaning', 2800)">Add</button>
+                </div>
+            </div>
+            
+            <div class="right-div">
+                <h2>Added Items</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Service Name</th>
+                            <th>Price</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartItems"></tbody>
+                </table>
+                
+                <h3>Total Amount: ₹<span id="total">0</span></h3>
+                
+                <h2>Book Now</h2>
+                <input type="text" id="fullName" placeholder="Full Name">
+                <input type="email" id="email" placeholder="Email ID">
+                <input type="text" id="phone" placeholder="Phone Number">
+                <button class="book-btn" onclick="bookService()">Book Now</button>
+                <div id="confirmMessage" style="display: none; color: #27ae60; margin-top: 10px; text-align: center;">
+                    Thank you For Booking the Service We will get back to you soon!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quality-section" id="about">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Service?</h2>
+            <p class="section-subtitle">
+                Our Quality Description Section highlights the unique selling points and distinguishing features 
+                that set our laundry services apart from competitors.
+            </p>
+            <div class="quality-grid">
+                <div class="quality-card">
+                    <div class="quality-icon">🌟</div>
+                    <h3>Premium Services</h3>
+                    <p>High-quality cleaning with attention to every detail using premium products and advanced techniques for the best results.</p>
+                </div>
+                <div class="quality-card">
+                    <div class="quality-icon">⚡</div>
+                    <h3>Quick Support</h3>
+                    <p>Fast response times and efficient customer service to address all your needs promptly and professionally.</p>
+                </div>
+                <div class="quality-card">
+                    <div class="quality-icon">🚚</div>
+                    <h3>Timely Delivery</h3>
+                    <p>Reliable pickup and delivery service ensuring your clothes are ready exactly when you need them.</p>
+                </div>
+                <div class="quality-card">
+                    <div class="quality-icon">💰</div>
+                    <h3>Affordable Prices</h3>
+                    <p>Competitive pricing without compromising on quality, making premium laundry service accessible to everyone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="newsletter-container">
+            <div class="newsletter-item">
+                <span>📧 Subscribe to Newsletter</span>
+                <input type="text" id="newsletterName" placeholder="Full Name">
+                <input type="email" id="newsletterEmail" placeholder="Email">
+                <button class="subscribe-btn" onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+        </div>
+        <div id="newsletterMessage" style="display: none; color: #fdfdfd; margin-top: 10px; text-align: center;">
+            Thank you for subscribing!
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" id="contact">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>✨ FreshWash</h3>
+                    <p>Your trusted partner for premium laundry services with quick turnaround and affordable prices.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <a href="#about">Our Story</a>
+                    <a href="#mission">Mission & Values</a>
+                    <a href="#team">Our Team</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Important Links</h3>
+                    <a href="#faq">FAQs</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#pricing">Pricing</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <a href="mailto:info@freshwash.com">info@freshwash.com</a>
+                    <a href="tel:+1234567890">+1 (234) 567-890</a>
+                    <a href="#contact">Contact Form</a>
+                    <a href="#support">Support Center</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="https://facebook.com" target="_blank" title="Facebook">📱</a>
+                        <a href="https://twitter.com" target="_blank" title="Twitter">🐦</a>
+                        <a href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+                        <a href="https://linkedin.com" target="_blank" title="LinkedIn">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreshWash. All rights reserved. | Designed for premium laundry care.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToServices() {
+            document.getElementById('services').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        let cart = [];
+        let total = 0;
+
+        function toggleItem(button, serviceName, price) {
+            const existingIndex = cart.findIndex(item => item.name === serviceName);
+            if (existingIndex !== -1) {
+                cart.splice(existingIndex, 1);
+                setServiceButtonState(button, false);
+            } else {
+                cart.push({ name: serviceName, price: price });
+                setServiceButtonState(button, true);
+            }
+            updateCart();
+        }
+
+        function removeItem(index) {
+            const removed = cart.splice(index, 1)[0];
+            if (removed) {
+                const serviceButton = document.querySelector(`button[data-service="${cssEscape(removed.name)}"]`);
+                if (serviceButton) {
+                    setServiceButtonState(serviceButton, false);
+                }
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            console.log('updateCart called, cart:', cart);
+            const cartItems = document.getElementById('cartItems');
+            const totalSpan = document.getElementById('total');
+            
+            console.log('cartItems element:', cartItems);
+            console.log('totalSpan element:', totalSpan);
+            
+            if (!cartItems || !totalSpan) {
+                console.error('Cart elements not found!');
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            total = 0;
+            
+            cart.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.name}</td>
+                    <td>₹${item.price.toLocaleString('en-IN')}</td>
+                    <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+                `;
+                cartItems.appendChild(row);
+                total += item.price;
+            });
+            
+            totalSpan.textContent = total.toLocaleString('en-IN');
+            console.log('Cart updated, total:', total);
+        }
+
+        function setServiceButtonState(button, isAdded) {
+            if (!button) return;
+            button.textContent = isAdded ? 'Remove' : 'Add';
+            button.setAttribute('aria-pressed', isAdded ? 'true' : 'false');
+        }
+
+        function cssEscape(value) {
+            return value.replace(/["\\]/g, '\\$&');
+        }
+
+        function bookService() {
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!fullName || !email || !phone) {
+                alert('Please fill all fields!');
+                return;
+            }
+            
+            if (cart.length === 0) {
+                alert('Please add items to cart before booking!');
+                return;
+            }
+            
+            sendEmail(fullName, email, phone);
+        }
+        
+        function sendEmail(fullName, email, phone) {
+            if (typeof emailjs === 'undefined') {
+                showConfirmMessage();
+                resetForm();
+                return;
+            }
+            
+            try {
+                emailjs.init("v8x712eXgtS5ICQ-u");
+                
+                const orderDetails = cart.map(item => `${item.name} - ₹${item.price}`).join('\n');
+                
+                const templateParams = {
+                    customer_name: fullName,
+                    customer_email: email,
+                    customer_phone: phone,
+                    order_details: orderDetails,
+                    total_amount: total
+                };
+
+                emailjs.send('service_428dh2i', 'template_upmkqbh', templateParams)
+                    .then(function(response) {
+                        showConfirmMessage();
+                        resetForm();
+                    }, function(error) {
+                        showConfirmMessage();
+                        resetForm();
+                    });
+            } catch (error) {
+                showConfirmMessage();
+                resetForm();
+            }
+        }
+        
+        function showConfirmMessage() {
+            const message = document.getElementById('confirmMessage');
+            message.style.display = 'block';
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 5000);
+        }
+        
+        function resetForm() {
+            document.getElementById('fullName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            cart = [];
+            document.querySelectorAll('button[data-service]').forEach(btn => setServiceButtonState(btn, false));
+            updateCart();
+        }
+        
+        function subscribeNewsletter() {
+            const name = document.getElementById('newsletterName').value;
+            const email = document.getElementById('newsletterEmail').value;
+            
+            if (!name || !email) {
+                alert('Please fill in both name and email!');
+                return;
+            }
+            
+            // Show success message
+            const message = document.getElementById('newsletterMessage');
+            message.style.display = 'block';
+            
+            // Clear form
+            document.getElementById('newsletterName').value = '';
+            document.getElementById('newsletterEmail').value = '';
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                message.style.display = 'none';
+            }, 5000);
+        }
+        
+        // EmailJS function (optional - uncomment when EmailJS is configured)
+    </script>
+</body>
+</html>
